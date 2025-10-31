@@ -1,0 +1,16 @@
+[Unit]
+Description=RAM Monitor - Prevents system crashes by killing processes when RAM exceeds threshold
+After=multi-user.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=10
+User=root
+ExecStart=/home/distiller/projects/ram-stopper/.venv/bin/python3 /home/distiller/projects/ram-stopper/ram_monitor.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
